@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { --red: #e8192c; --navy: #08090f; --metal: #8899aa; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #ffffff;
+    color: #1a1a2e;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+    /* cursor: none removed — was blocking form inputs */
+  }
+  ::selection { background: rgba(232,25,44,0.2); color: #1a1a2e; }
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: #f5f5f5; }
+  ::-webkit-scrollbar-thumb { background: #e8192c; border-radius: 2px; }
+
+  /* Restore native cursors on all interactive elements */
+  input, textarea, select { cursor: text !important; }
+  button, a, [role="button"] { cursor: pointer !important; }
+  label { cursor: pointer !important; }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0,0,0,0.07);
+  }
+  .glass-strong {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .glass-white {
+    background: #ffffff;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .neon-border {
+    border: 1px solid rgba(232,25,44,0.25);
+    box-shadow: 0 4px 20px rgba(232,25,44,0.08);
+  }
+  .btn-red {
+    @apply relative overflow-hidden px-8 py-4 font-display font-semibold text-sm tracking-widest uppercase text-white rounded;
+    background: linear-gradient(135deg, #e8192c, #b0001e);
+    border: 1px solid rgba(232,25,44,0.5);
+    box-shadow: 0 0 28px rgba(232,25,44,0.4), inset 0 1px 0 rgba(255,255,255,0.12);
+    transition: all 0.3s ease;
+    cursor: pointer !important;
+  }
+  .btn-red:hover { box-shadow: 0 0 55px rgba(232,25,44,0.7), 0 0 110px rgba(232,25,44,0.25); transform: translateY(-2px); }
+  .btn-outline-red {
+    @apply relative overflow-hidden px-8 py-4 font-display font-semibold text-sm tracking-widest uppercase rounded;
+    color: #e8192c; background: transparent; border: 2px solid #e8192c; transition: all 0.3s ease;
+    cursor: pointer !important;
+  }
+  .btn-outline-red:hover { background: #e8192c; color: #fff; box-shadow: 0 8px 25px rgba(232,25,44,0.3); }
+  .btn-primary { @apply btn-red; }
+  .btn-outline  { @apply btn-outline-red; }
+  .section-tag {
+    @apply inline-flex items-center gap-2 px-4 py-2 text-xs font-mono tracking-widest uppercase;
+    color: #e8192c; background: rgba(232,25,44,0.06); border: 1px solid rgba(232,25,44,0.18); border-radius: 2px;
+  }
+  .grid-bg {
+    background-image: linear-gradient(rgba(232,25,44,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(232,25,44,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .glow-line { height: 1px; background: linear-gradient(90deg, transparent, rgba(232,25,44,0.3), transparent); }
+  .tilt-card { transform-style: preserve-3d; }
+}
+
+@layer utilities {
+  .font-display   { font-family: 'Rajdhani', 'Orbitron', system-ui, sans-serif; }
+  .font-orbitron  { font-family: 'Orbitron', system-ui, sans-serif; }
+  .font-mono-tech { font-family: 'Share Tech Mono', monospace; }
+  .text-gradient-red {
+    background: linear-gradient(135deg, #ff6677 0%, #e8192c 50%, #ff3347 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .text-gradient-white {
+    background: linear-gradient(135deg, #ffffff 0%, #d0d8e8 60%, #a0aec0 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .text-gradient      { @apply text-gradient-white; }
+  .text-gradient-blue { @apply text-gradient-red; }
+}
+
+/* ── Custom cursor (purely decorative, never blocks interaction) ─────────── */
+.cursor-dot {
+  width: 7px; height: 7px;
+  background: #e8192c;
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none !important;
+  z-index: 99999;
+  box-shadow: 0 0 8px rgba(232,25,44,0.7);
+  will-change: transform;
+  user-select: none;
+}
+.cursor-ring {
+  width: 34px; height: 34px;
+  border: 1.5px solid rgba(232,25,44,0.4);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none !important;
+  z-index: 99998;
+  transition: width .2s, height .2s, border-color .2s;
+  will-change: transform;
+  user-select: none;
+}
+.cursor-ring.hovering {
+  width: 56px; height: 56px;
+  border-color: rgba(232,25,44,0.8);
+  background: rgba(232,25,44,0.04);
+}
+
+/* ── Scroll progress ─────────────────────────────────────────────────────── */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, #e8192c, #ff6677);
+  z-index: 9999;
+  box-shadow: 0 0 8px rgba(232,25,44,0.5);
+  transition: width .1s linear;
+  pointer-events: none;
+}
+
+/* ── Marquee ─────────────────────────────────────────────────────────────── */
+.marquee-track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* ── Three.js / canvas ───────────────────────────────────────────────────── */
+.three-canvas canvas { outline: none !important; }
+#particle-canvas { position: absolute; inset: 0; pointer-events: none; }
+
+/* ── Float animations ────────────────────────────────────────────────────── */
+@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+.animate-float       { animation: floatY 5s ease-in-out infinite; }
+.animate-float-slow  { animation: floatY 8s ease-in-out infinite; }
+.animate-float-delay { animation: floatY 6s ease-in-out 1.5s infinite; }
+
+/* ── Pulse red ───────────────────────────────────────────────────────────── */
+@keyframes pulseRed {
+  0%,100% { box-shadow: 0 0 20px rgba(232,25,44,0.4); }
+  50%      { box-shadow: 0 0 50px rgba(232,25,44,0.85), 0 0 90px rgba(232,25,44,0.3); }
+}
+.animate-pulse-red { animation: pulseRed 2.5s ease-in-out infinite; }
+
+/* ── Spin rings ──────────────────────────────────────────────────────────── */
+@keyframes spinCW  { to { transform: rotate(360deg); } }
+@keyframes spinCCW { to { transform: rotate(-360deg); } }
+.spin-cw  { animation: spinCW  12s linear infinite; }
+.spin-ccw { animation: spinCCW 18s linear infinite; }
+
+/* ── Reveal ──────────────────────────────────────────────────────────────── */
+.reveal { opacity: 0; transform: translateY(36px); }
+.reveal.visible { opacity: 1; transform: translateY(0); transition: opacity .8s ease, transform .8s ease; }
+
+/* ── Hex clip ────────────────────────────────────────────────────────────── */
+.hex-clip { clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }
